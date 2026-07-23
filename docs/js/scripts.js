@@ -40,10 +40,11 @@ window.addEventListener('DOMContentLoaded', event => {
     if (typedElement && typeof Typed !== 'undefined') {
         new Typed('#typed-output', {
             strings: [
-                'Full-Stack Developer',
-                'Cloud &amp; Infrastructure Engineer',
-                'AI/ML Enthusiast',
                 'Software Development Engineer',
+                'Backend &amp; Microservices Engineer',
+                'Cloud &amp; Infrastructure Engineer',
+                'Full-Stack Developer',
+                'AI/ML Enthusiast',
             ],
             typeSpeed: 50,
             backSpeed: 30,

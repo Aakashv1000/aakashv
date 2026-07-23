@@ -11354,8 +11354,13 @@ section.resume-section strong {
 
   .social-icons,
 .btn,
-#typed-container {
+#typed-container,
+.availability-badge {
     display: none !important;
+  }
+
+  .timeline-item--current .timeline-date::before {
+    content: none !important;
   }
 
   .about-hero-aside {
@@ -11437,7 +11442,7 @@ section.resume-section strong {
   .timeline-card,
 .dark-card,
 .project-card {
-    background-color: transparent !important;
+    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
@@ -11667,6 +11672,30 @@ section.resume-section strong {
   margin-top: 0.75rem;
   display: block;
 }
+.timeline .timeline-item--current::before {
+  animation: pulse-dot-orange 2.4s ease-out infinite;
+}
+.timeline .timeline-item--current .timeline-card {
+  border-color: rgba(189, 93, 56, 0.35);
+  box-shadow: 0 6px 34px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(189, 93, 56, 0.1), 0 0 30px rgba(189, 93, 56, 0.08);
+}
+.timeline .timeline-item--current .timeline-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.timeline .timeline-item--current .timeline-date::before {
+  content: "NOW";
+  font-family: "Syne", "Saira Extra Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #0d1117;
+  background: linear-gradient(135deg, #bd5d38, #d4724a);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+}
 
 @media (min-width: 768px) {
   .timeline .timeline-item {
@@ -11795,6 +11824,34 @@ html {
   -webkit-text-fill-color: transparent;
 }
 
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(63, 185, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(63, 185, 80, 0);
+  }
+}
+@keyframes pulse-dot-orange {
+  0% {
+    box-shadow: 0 0 0 0 rgba(189, 93, 56, 0.5), 0 0 12px rgba(189, 93, 56, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(189, 93, 56, 0), 0 0 12px rgba(189, 93, 56, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(189, 93, 56, 0), 0 0 12px rgba(189, 93, 56, 0.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot,
+.timeline-item--current::before {
+    animation: none !important;
+  }
+}
 section.resume-section {
   display: flex;
   align-items: center;
@@ -11863,6 +11920,7 @@ body::after {
 
 .about-hero-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
@@ -11880,6 +11938,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .stat-cards {
@@ -11941,6 +12000,7 @@ body::after {
   font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
   padding: 1rem 1.1rem;
   border-radius: 0.75rem;
   border: 1px solid rgba(48, 54, 61, 0.9);
@@ -11993,6 +12053,33 @@ section.resume-section > .resume-section-content > h2.mb-5::after, section.resum
 
 .text-tertiary {
   color: #6e7681 !important;
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.4rem 0.9rem;
+  border-radius: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #e6edf3;
+  background: rgba(63, 185, 80, 0.08);
+  border: 1px solid rgba(63, 185, 80, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.availability-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #3fb950;
+  flex-shrink: 0;
+  animation: pulse-dot 2.4s ease-out infinite;
 }
 
 #about h1.gradient-text, #about .gradient-text.h1 {

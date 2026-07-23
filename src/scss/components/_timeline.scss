@@ -78,6 +78,37 @@
             display: block;
         }
     }
+
+    // Current role — highlighted node, card, and a "NOW" pill on the date
+    .timeline-item--current {
+        &::before {
+            animation: pulse-dot-orange 2.4s ease-out infinite;
+        }
+
+        .timeline-card {
+            border-color: rgba($orange, 0.35);
+            box-shadow: 0 6px 34px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba($orange, 0.1), 0 0 30px rgba($orange, 0.08);
+        }
+
+        .timeline-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            &::before {
+                content: 'NOW';
+                font-family: $headings-font-family;
+                font-size: 0.62rem;
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                line-height: 1;
+                color: $dark-bg;
+                background: linear-gradient(135deg, $orange, $orange-bright);
+                padding: 0.2rem 0.4rem;
+                border-radius: 0.35rem;
+            }
+        }
+    }
 }
 
 @include media-breakpoint-up(md) {

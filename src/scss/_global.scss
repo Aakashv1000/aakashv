@@ -173,8 +173,13 @@ section.resume-section {
 
     .social-icons,
     .btn,
-    #typed-container {
+    #typed-container,
+    .availability-badge {
         display: none !important;
+    }
+
+    .timeline-item--current .timeline-date::before {
+        content: none !important;
     }
 
     .about-hero-aside {
@@ -260,7 +265,7 @@ section.resume-section {
     .timeline-card,
     .dark-card,
     .project-card {
-        background-color: transparent !important;
+        background: transparent !important;
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;

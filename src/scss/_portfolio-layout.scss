@@ -51,6 +51,7 @@ section#about.resume-section {
 // -----------------------------
 .about-hero-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
 
@@ -67,6 +68,7 @@ section#about.resume-section {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
 }
 
 .stat-cards {
@@ -131,6 +133,7 @@ section#about.resume-section {
     font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
     font-size: 0.72rem;
     line-height: 1.55;
+    overflow-wrap: anywhere;
     padding: 1rem 1.1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba($dark-border, 0.9);
@@ -187,6 +190,34 @@ section.resume-section > .resume-section-content > h2.mb-5 {
 
 .text-tertiary {
     color: $text-tertiary !important;
+}
+
+// Availability / current-role badge (hero)
+.availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    padding: 0.4rem 0.9rem;
+    border-radius: 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: $text-primary-light;
+    background: rgba($green-status, 0.08);
+    border: 1px solid rgba($green-status, 0.3);
+    backdrop-filter: blur(6px);
+}
+
+.availability-dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: $green-status;
+    flex-shrink: 0;
+    animation: pulse-dot 2.4s ease-out infinite;
 }
 
 #about h1.gradient-text {

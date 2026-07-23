@@ -44,3 +44,37 @@ html {
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+// Pulsing status dot — hero availability badge
+@keyframes pulse-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba($green-status, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba($green-status, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba($green-status, 0);
+    }
+}
+
+// Pulsing node — current timeline entry (keeps a static orange glow underneath)
+@keyframes pulse-dot-orange {
+    0% {
+        box-shadow: 0 0 0 0 rgba($orange, 0.5), 0 0 12px $orange-glow;
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba($orange, 0), 0 0 12px $orange-glow;
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba($orange, 0), 0 0 12px $orange-glow;
+    }
+}
+
+// Respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+    .availability-dot,
+    .timeline-item--current::before {
+        animation: none !important;
+    }
+}
