@@ -1,6 +1,6 @@
-# aakashv.com
+# aakashvashishtha.com
 
-Personal portfolio of Aakash Vashishtha. Built with **Next.js (App Router) + Tailwind CSS v4 + Motion**, statically exported and served from GitHub Pages at [aakashv.com](https://aakashv.com).
+Personal portfolio of Aakash Vashishtha. Built with **Next.js (App Router) + Tailwind CSS v4 + Motion**, statically exported and deployed to [aakashvashishtha.com](https://aakashvashishtha.com).
 
 ## Stack
 
@@ -48,7 +48,7 @@ GitHub Pages serves the `docs/` folder on `main`. Run `npm run export:docs`, the
 
 `docs/.nojekyll` is required: without it, Jekyll would hide Next's `_next/` asset folder.
 
-**Optional:** to use Vercel instead, import the repo there. It detects Next.js automatically, and you can point `aakashv.com` at it.
+**Optional:** to use Vercel instead, import the repo there. It detects Next.js automatically, and you can point `aakashvashishtha.com` at it.
 
 ## PDF
 

@@ -7,7 +7,7 @@ const description =
   "Aakash Vashishtha is a Software Engineer at American Airlines. He works on Java/Spring microservices, Angular and React frontends, event-driven pipelines, cloud infrastructure, and applied LLMs.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aakashv.com"),
+  metadataBase: new URL("https://aakashvashishtha.com"),
   title: "Aakash Vashishtha · Software Engineer",
   description,
   authors: [{ name: "Aakash Vashishtha" }],
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aakash Vashishtha · Software Engineer",
     description,
-    url: "https://aakashv.com",
+    url: "https://aakashvashishtha.com",
     siteName: "Aakash Vashishtha",
     images: ["/profile.jpg"],
     type: "profile",
